@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Miguel Duart — Artículos y Contacto</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FAF9F6;
+      --surface: #FFFFFF;
+      --surface-soft: #F3F1EC;
+      --ink: #18181B;
+      --muted: #52525B;
+      --line: #E4E4E7;
+      --accent: #18181B;
+      --accent-hover: #3F3F46;
+      --danger: #B91C1C;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-serif-article {
+      font-family: 'Newsreader', Georgia, serif;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    header {
+      border-bottom: 1px solid var(--line);
+      background: rgba(250, 249, 246, 0.94);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 15px 0;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      text-decoration: none;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 0;
+    }
+
+    .nav-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-link {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      text-decoration: none;
+      padding: 6px 10px;
+      border-radius: 999px;
+      transition: color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .nav-link:hover {
+      color: var(--ink);
+      background: var(--surface-soft);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      border-radius: 999px;
+      padding: 7px 14px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn:hover {
+      background: var(--surface-soft);
+      border-color: #D4D4D8;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #FFFFFF;
+      border-color: var(--accent);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn-liked {
+      background: #FEF2F2;
+      border-color: #FCA5A5;
+      color: #B91C1C;
+    }
+
+    .btn-danger {
+      color: var(--danger);
+      border-color: #FECACA;
+      background: #FFF5F5;
+    }
+
+    .btn-danger:hover {
+      background: #FEE2E2;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Intro */
+    .intro {
+      padding: 44px 0 32px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .intro h1 {
+      margin: 0 0 10px;
+      font-size: clamp(28px, 5vw, 38px);
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      font-weight: 700;
+    }
+
+    .intro p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 16px;
+      max-width: 580px;
+    }
+
+    .intro-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 18px;
+    }
+
+    .creator-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 14px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      background: #ECFDF5;
+      color: #065F46;
+      border: 1px solid #A7F3D0;
+    }
+
+    /* Sections */
+    .page-section {
+      padding: 36px 0 44px;
+      scroll-margin-top: 72px;
+    }
+
+    .page-section + .page-section {
+      border-top: 1px solid var(--line);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: 20px;
+      letter-spacing: -0.02em;
+      font-weight: 700;
+    }
+
+    .section-sub {
+      margin: 4px 0 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .articles-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .article-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 22px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .article-card:hover {
+      border-color: #C4C4CC;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
+    }
+
+    .article-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .article-title {
+      margin: 0 0 8px;
+      font-size: 21px;
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .article-title:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .article-excerpt {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 14.5px;
+      line-height: 1.6;
+    }
+
+    .article-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-top: 14px;
+      border-top: 1px solid #F1F1F3;
+    }
+
+    .actions-left,
+    .actions-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Contacto */
+    .social-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    @media (max-width: 640px) {
+      .social-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .social-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 18px;
+      text-decoration: none;
+      color: var(--ink);
+      transition: border-color 0.15s ease, transform 0.12s ease, box-shadow 0.15s ease;
+    }
+
+    .social-card:hover {
+      border-color: #BDBDC4;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.03);
+    }
+
+    .social-platform {
+      font-size: 15px;
+      font-weight: 600;
+      margin: 0 0 4px;
+    }
+
+    .social-desc {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0;
+      line-height: 1.45;
+    }
+
+    .social-handle {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    /* Single Article Reader View */
+    .reader-view {
+      padding: 32px 0 64px;
+    }
+
+    .reader-article {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: clamp(22px, 5vw, 44px);
+    }
+
+    .reader-title {
+      margin: 10px 0 18px;
+      font-size: clamp(28px, 5vw, 40px);
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+      font-weight: 600;
+    }
+
+    .reader-body {
+      font-size: 19px;
+      line-height: 1.75;
+      color: #27272A;
+      margin-top: 24px;
+    }
+
+    .reader-body p {
+      margin: 0 0 18px;
+    }
+
+    .reader-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(24, 24, 27, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 540px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.16);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .modal-head h3 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      margin-bottom: 6px;
+    }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 14px;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    .field input:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--ink);
+      background: #FFFFFF;
+    }
+
+    .field textarea {
+      min-height: 200px;
+      resize: vertical;
+      line-height: 1.55;
+    }
+
+    .share-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .error-text {
+      color: var(--danger);
+      font-size: 12.5px;
+      margin: -6px 0 12px;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 24px 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      color: var(--ink);
+      text-decoration: underline;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--ink);
+      color: #FFFFFF;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      z-index: 60;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.18);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <button type="button" class="brand" onclick="goHome()">Miguel Duart</button>
+
+      <nav class="nav-group" aria-label="Navegación principal">
+        <a href="#articulos" class="nav-link" onclick="navigateToSection('articulos')">Artículos</a>
+        <a href="#contacto" class="nav-link" onclick="navigateToSection('contacto')">Contacto</a>
+        <button type="button" id="btn-new-article" class="btn btn-primary hidden" onclick="openNewArticleModal()">
+          + Nuevo artículo
+        </button>
+        <button type="button" id="btn-creator-toggle" class="btn" onclick="handleCreatorButton()">
+          Modo creador
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- VISTA PRINCIPAL DIVIDIDA EN SECCIONES -->
+  <main id="home-view" class="container">
+    <section id="inicio" class="intro">
+      <h1>Miguel Duart</h1>
+      <p>Artículos y notas directas sobre hábitos, enfoque, inteligencia artificial y cómo construir con criterio.</p>
+      <div class="intro-actions">
+        <a href="#articulos" class="btn btn-primary">Leer artículos</a>
+        <a href="#contacto" class="btn">Cómo contactarme</a>
+      </div>
+      <div id="creator-status-badge" class="creator-badge hidden">
+        Sesión de creador activa — solo tú puedes publicar o borrar artículos
+      </div>
+    </section>
+
+    <!-- SECCIÓN 1: ARTÍCULOS -->
+    <section id="articulos" class="page-section" aria-labelledby="heading-articulos">
+      <div class="section-head">
+        <div>
+          <h2 id="heading-articulos">Artículos</h2>
+          <p class="section-sub">Textos publicados con lectura directa, me gusta y enlace para compartir.</p>
+        </div>
+        <span id="articles-count" style="font-size: 13px; color: var(--muted);"></span>
+      </div>
+
+      <div id="articles-list" class="articles-list"></div>
+    </section>
+
+    <!-- SECCIÓN 2: CONTACTO -->
+    <section id="contacto" class="page-section" aria-labelledby="heading-contacto">
+      <div class="section-head">
+        <div>
+          <h2 id="heading-contacto">Contacto</h2>
+          <p class="section-sub">Escríbeme o sígueme directamente en cualquiera de mis canales oficiales.</p>
+        </div>
+      </div>
+
+      <div class="social-grid">
+        <a href="https://www.instagram.com/miguel_rivero888/" target="_blank" rel="noopener noreferrer" class="social-card">
+          <div>
+            <p class="social-platform">Instagram</p>
+            <p class="social-desc">Mensajes directos, novedades y conversación diaria.</p>
+          </div>
+          <span class="social-handle">@miguel_rivero888 →</span>
+        </a>
+
+        <a href="https://x.com/MiguelDuarOG" target="_blank" rel="noopener noreferrer" class="social-card">
+          <div>
+            <p class="social-platform">X (Twitter)</p>
+            <p class="social-desc">Ideas cortas, hilos, debates y contacto directo.</p>
+          </div>
+          <span class="social-handle">@MiguelDuarOG →</span>
+        </a>
+
+        <a href="https://www.youtube.com/@CAT_MoneyOG" target="_blank" rel="noopener noreferrer" class="social-card">
+          <div>
+            <p class="social-platform">YouTube</p>
+            <p class="social-desc">Videos largos, desgloses y proyectos en detalle.</p>
+          </div>
+          <span class="social-handle">@CAT_MoneyOG →</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- VISTA DE LECTURA DE UN ARTÍCULO -->
+  <main id="reader-view" class="container reader-view hidden">
+    <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 16px;">
+      <button type="button" class="btn" onclick="goHome()">← Volver a todos los artículos</button>
+      <button type="button" class="btn" onclick="goToContacto()">Ir a contacto</button>
+    </div>
+    <div id="reader-container"></div>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© <span id="year"></span> Miguel Duart</span>
+      <div class="footer-links">
+        <a href="https://www.instagram.com/miguel_rivero888/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://x.com/MiguelDuarOG" target="_blank" rel="noopener noreferrer">X (Twitter)</a>
+        <a href="https://www.youtube.com/@CAT_MoneyOG" target="_blank" rel="noopener noreferrer">YouTube</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL LOGIN CREADOR -->
+  <div id="login-modal" class="modal-backdrop hidden" onclick="backdropClose(event, 'login-modal')">
+    <div class="modal-box" style="max-width: 400px;">
+      <div class="modal-head">
+        <h3>Acceso de creador</h3>
+        <button type="button" class="btn" onclick="closeModal('login-modal')">✕</button>
+      </div>
+      <p style="margin: 0 0 14px; font-size: 13.5px; color: var(--muted);">
+        Ingresa tu clave para habilitar la opción de subir o eliminar artículos.
+      </p>
+      <form id="login-form" onsubmit="submitLogin(event)">
+        <div class="field">
+          <label for="pass-input">Clave</label>
+          <input id="pass-input" type="password" required autocomplete="current-password" placeholder="Escribe tu clave" />
+        </div>
+        <p id="login-error" class="error-text hidden">Clave incorrecta.</p>
+        <div style="display: flex; justify-content: flex-end; gap: 8px;">
+          <button type="button" class="btn" onclick="closeModal('login-modal')">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Entrar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL NUEVO ARTÍCULO (SOLO CREADOR) -->
+  <div id="new-article-modal" class="modal-backdrop hidden" onclick="backdropClose(event, 'new-article-modal')">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>Publicar nuevo artículo</h3>
+        <button type="button" class="btn" onclick="closeModal('new-article-modal')">✕</button>
+      </div>
+      <form id="new-article-form" onsubmit="submitNewArticle(event)">
+        <div class="field">
+          <label for="art-title">Título del artículo</label>
+          <input id="art-title" type="text" required placeholder="Ej. Cómo usar la IA sin perder criterio" />
+        </div>
+        <div class="field">
+          <label for="art-body">Contenido (separa párrafos con una línea en blanco)</label>
+          <textarea id="art-body" required placeholder="Escribe aquí tu artículo..."></textarea>
+        </div>
+        <div style="display: flex; justify-content: flex-end; gap: 8px;">
+          <button type="button" class="btn" onclick="closeModal('new-article-modal')">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Publicar artículo</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL COMPARTIR -->
+  <div id="share-modal" class="modal-backdrop hidden" onclick="backdropClose(event, 'share-modal')">
+    <div class="modal-box" style="max-width: 420px;">
+      <div class="modal-head">
+        <h3>Compartir artículo</h3>
+        <button type="button" class="btn" onclick="closeModal('share-modal')">✕</button>
+      </div>
+      <p id="share-title-preview" style="margin: 0; font-size: 14px; font-weight: 500;"></p>
+      <div class="share-grid">
+        <a id="share-wa" href="#" target="_blank" rel="noopener noreferrer" class="btn">WhatsApp</a>
+        <a id="share-x" href="#" target="_blank" rel="noopener noreferrer" class="btn">X (Twitter)</a>
+        <a id="share-fb" href="#" target="_blank" rel="noopener noreferrer" class="btn">Facebook</a>
+        <button type="button" class="btn btn-primary" onclick="copyShareLink('Instagram / Enlace copiado')">Instagram / Copiar</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    // Cambia esta clave si deseas otra contraseña de creador
+    const CREATOR_PASSKEY = 'miguel2026';
+    const STORAGE_ARTICLES_KEY = 'md_articles_v1';
+    const STORAGE_LIKES_KEY = 'md_likes_v1';
+    const STORAGE_USER_LIKED_KEY = 'md_user_liked_v1';
+
+    const INITIAL_ARTICLES = [
+      {
+        id: 'la-ia-no-te-vuelve-flojo',
+        title: 'La IA no te vuelve flojo',
+        date: '3 de diciembre de 2026',
+        body: `Siempre me he hecho la misma pregunta ¿La IA me está volviendo holgazán?, es muy común preguntarse eso en la actualidad, el crecimiento global de la IA es abrumador, ya no solo resuelve dudas, ahora es capaz de completar muchas tareas… Los estudiantes las usan, los profesores las usan, las personas comunes e incluso profesionales la utilizan para completar tareas.
+
+Cuando la IA se empezó a popularizar yo fui una de esas personas que se abstuvo a usarla, no fue por creer que fuera “mala” o algo similar, era algo tan nuevo que simplemente me abrumaba, seguí utilizando la Wikipedia y cualquier otro lugar para obtener información y completar mis tareas por mí mismo, pero cuando empecé a usar la IA me cambio totalmente el punto de vista, lo he usado más que cualquier persona para todo tipo de cosas.Hasta que me enfrente a un problema grave, al terminar una tarea universitaria que ni siquiera revise, solo le dije; “IA hazme este trabajo” y si lo hizo, el problema llego cuando los profesores hicieron un taller, me di cuenta que yo no sabía absolutamente nada, ni siquiera lo más básico del tema, no solo eso, me di cuenta que no estaba adquiriendo ningún tipo de conocimiento en nada, incluso en proyectos personales ya que todo lo hacia la IA… Por suerte reconocí mi error y decidí solucionarlo y ponerle fin.Mi conclusión fue que la IA no me hacía holgazán, la Inteligencia Artificial tiene planes de estudios, puedes organizar tus proyectos, es una herramienta que realmente fomenta el conocimiento.
+
+Está en ti y en mi darle alguna perspectiva, tú decides si volverte flojo o usarlo como herramienta para pulir lo que ya sabes. Obvio no fue un camino fácil, tuve que crear hábitos y estrategias para usarlo correctamente, creo que debería crear un artículo hablando de eso.`
+      }
+    ];
+
+    let isCreator = false;
+    let currentShareUrl = '';
+
+    function loadJSON(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (_) {
+        return fallback;
+      }
+    }
+
+    function saveJSON(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch (_) {}
+    }
+
+    let articles = loadJSON(STORAGE_ARTICLES_KEY, null);
+    if (!Array.isArray(articles) || articles.length === 0) {
+      articles = [...INITIAL_ARTICLES];
+      saveJSON(STORAGE_ARTICLES_KEY, articles);
+    }
+
+    let likesMap = loadJSON(STORAGE_LIKES_KEY, { 'la-ia-no-te-vuelve-flojo': 0 });
+    let userLikedIds = loadJSON(STORAGE_USER_LIKED_KEY, []);
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        el.classList.add('hidden');
+      }, 2400);
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text || '';
+      return div.innerHTML;
+    }
+
+    function slugify(text) {
+      return (text || 'articulo')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '') || 'articulo-' + Date.now();
+    }
+
+    function formatParagraphs(bodyText) {
+      const blocks = (bodyText || '')
+        .split(/\n\s*\n/)
+        .map(p => p.trim())
+        .filter(Boolean);
+      const list = blocks.length > 0 ? blocks : [bodyText || ''];
+      return list.map(p => `<p>${escapeHtml(p)}</p>`).join('');
+    }
+
+    function getExcerpt(bodyText, maxLen = 190) {
+      const clean = (bodyText || '').replace(/\s+/g, ' ').trim();
+      if (clean.length <= maxLen) return clean;
+      return clean.slice(0, maxLen).trim() + '…';
+    }
+
+    function getArticleUrl(articleId) {
+      const base = window.location.origin + window.location.pathname;
+      return `${base}#articulo/${encodeURIComponent(articleId)}`;
+    }
+
+    function handleCreatorButton() {
+      if (isCreator) {
+        isCreator = false;
+        syncCreatorUI();
+        showToast('Modo creador cerrado');
+        return;
+      }
+      document.getElementById('pass-input').value = '';
+      document.getElementById('login-error').classList.add('hidden');
+      openModal('login-modal');
+      setTimeout(() => document.getElementById('pass-input').focus(), 40);
+    }
+
+    function submitLogin(event) {
+      event.preventDefault();
+      const val = document.getElementById('pass-input').value;
+      if (val === CREATOR_PASSKEY) {
+        isCreator = true;
+        closeModal('login-modal');
+        syncCreatorUI();
+        showToast('Modo creador activado');
+      } else {
+        document.getElementById('login-error').classList.remove('hidden');
+      }
+    }
+
+    function syncCreatorUI() {
+      const newBtn = document.getElementById('btn-new-article');
+      const toggleBtn = document.getElementById('btn-creator-toggle');
+      const badge = document.getElementById('creator-status-badge');
+
+      if (isCreator) {
+        newBtn.classList.remove('hidden');
+        badge.classList.remove('hidden');
+        toggleBtn.textContent = 'Salir creador';
+      } else {
+        newBtn.classList.add('hidden');
+        badge.classList.add('hidden');
+        toggleBtn.textContent = 'Modo creador';
+      }
+      renderCurrentRoute();
+    }
+
+    function openNewArticleModal() {
+      if (!isCreator) {
+        handleCreatorButton();
+        return;
+      }
+      document.getElementById('new-article-form').reset();
+      openModal('new-article-modal');
+      setTimeout(() => document.getElementById('art-title').focus(), 40);
+    }
+
+    function submitNewArticle(event) {
+      event.preventDefault();
+      if (!isCreator) return;
+
+      const title = document.getElementById('art-title').value.trim();
+      const body = document.getElementById('art-body').value.trim();
+      if (!title || !body) return;
+
+      const baseSlug = slugify(title);
+      const exists = articles.some(a => a.id === baseSlug);
+      const id = exists ? `${baseSlug}-${Date.now().toString().slice(-4)}` : baseSlug;
+
+      const formattedDate = new Date().toLocaleDateString('es-ES', {
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+      });
+
+      const newArt = {
+        id,
+        title,
+        date: formattedDate,
+        body
+      };
+
+      articles = [newArt, ...articles];
+      likesMap[id] = likesMap[id] || 0;
+      saveJSON(STORAGE_ARTICLES_KEY, articles);
+      saveJSON(STORAGE_LIKES_KEY, likesMap);
+
+      closeModal('new-article-modal');
+      renderCurrentRoute();
+      showToast('Artículo publicado');
+    }
+
+    function deleteArticle(articleId) {
+      if (!isCreator) return;
+      articles = articles.filter(a => a.id !== articleId);
+      saveJSON(STORAGE_ARTICLES_KEY, articles);
+      if (window.location.hash === `#articulo/${encodeURIComponent(articleId)}`) {
+        goHome();
+      } else {
+        renderCurrentRoute();
+      }
+      showToast('Artículo eliminado');
+    }
+
+    function toggleLike(articleId) {
+      const currentCount = Number(likesMap[articleId] || 0);
+      const alreadyLiked = userLikedIds.includes(articleId);
+
+      if (alreadyLiked) {
+        likesMap[articleId] = Math.max(0, currentCount - 1);
+        userLikedIds = userLikedIds.filter(id => id !== articleId);
+      } else {
+        likesMap[articleId] = currentCount + 1;
+        userLikedIds = [...userLikedIds, articleId];
+      }
+
+      saveJSON(STORAGE_LIKES_KEY, likesMap);
+      saveJSON(STORAGE_USER_LIKED_KEY, userLikedIds);
+      renderCurrentRoute();
+    }
+
+    function openShareModal(articleId) {
+      const art = articles.find(a => a.id === articleId);
+      if (!art) return;
+
+      const shareUrl = getArticleUrl(art.id);
+      currentShareUrl = shareUrl;
+
+      const encodedUrl = encodeURIComponent(shareUrl);
+      const encodedText = encodeURIComponent(`${art.title} — Miguel Duart`);
+
+      document.getElementById('share-title-preview').textContent = art.title;
+      document.getElementById('share-wa').href = `https://api.whatsapp.com/send?text=${encodedText}%20${encodedUrl}`;
+      document.getElementById('share-x').href = `https://twitter.com/intent/tweet?text=${encodedText}&url=${encodedUrl}`;
+      document.getElementById('share-fb').href = `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`;
+
+      openModal('share-modal');
+    }
+
+    async function copyShareLink(msg = 'Enlace copiado') {
+      try {
+        await navigator.clipboard.writeText(currentShareUrl);
+        showToast(msg);
+      } catch (_) {
+        const temp = document.createElement('input');
+        temp.value = currentShareUrl;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand('copy');
+        document.body.removeChild(temp);
+        showToast(msg);
+      }
+      closeModal('share-modal');
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.remove('hidden');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    function backdropClose(event, id) {
+      if (event.target.id === id) {
+        closeModal(id);
+      }
+    }
+
+    function openArticle(articleId) {
+      window.location.hash = `#articulo/${encodeURIComponent(articleId)}`;
+    }
+
+    function goHome() {
+      if (window.location.hash && window.location.hash.startsWith('#articulo/')) {
+        window.location.hash = '';
+      }
+      renderHome();
+    }
+
+    function navigateToSection(sectionId) {
+      if (window.location.hash && window.location.hash.startsWith('#articulo/')) {
+        window.location.hash = `#${sectionId}`;
+        renderHome();
+        setTimeout(() => {
+          const target = document.getElementById(sectionId);
+          if (target) target.scrollIntoView({ behavior: 'smooth' });
+        }, 40);
+      }
+    }
+
+    function goToContacto() {
+      window.location.hash = '#contacto';
+      renderHome();
+      setTimeout(() => {
+        const el = document.getElementById('contacto');
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      }, 40);
+    }
+
+    function renderHome() {
+      document.getElementById('home-view').classList.remove('hidden');
+      document.getElementById('reader-view').classList.add('hidden');
+
+      const listEl = document.getElementById('articles-list');
+      const countEl = document.getElementById('articles-count');
+      countEl.textContent = `${articles.length} ${articles.length === 1 ? 'artículo' : 'artículos'}`;
+
+      if (articles.length === 0) {
+        listEl.innerHTML = `
+          <div class="article-card" style="text-align: center; color: var(--muted);">
+            No hay artículos publicados todavía.
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = articles.map(art => {
+        const count = Number(likesMap[art.id] || 0);
+        const liked = userLikedIds.includes(art.id);
+        const deleteBtn = isCreator
+          ? `<button type="button" class="btn btn-danger" onclick="deleteArticle('${escapeHtml(art.id)}')">Eliminar</button>`
+          : '';
+
+        return `
+          <article class="article-card">
+            <div class="article-meta">
+              <span>${escapeHtml(art.date)}</span>
+              <span>•</span>
+              <span>Miguel Duart</span>
+            </div>
+            <h3 class="article-title" onclick="openArticle('${escapeHtml(art.id)}')">${escapeHtml(art.title)}</h3>
+            <p class="article-excerpt">${escapeHtml(getExcerpt(art.body))}</p>
+            <div class="article-footer">
+              <div class="actions-left">
+                <button type="button" class="btn ${liked ? 'btn-liked' : ''}" onclick="toggleLike('${escapeHtml(art.id)}')">
+                  <span>${liked ? '♥' : '♡'}</span>
+                  <span>Me gusta</span>
+                  <strong>${count}</strong>
+                </button>
+                <button type="button" class="btn" onclick="openShareModal('${escapeHtml(art.id)}')">
+                  Compartir
+                </button>
+                ${deleteBtn}
+              </div>
+              <div class="actions-right">
+                <button type="button" class="btn btn-primary" onclick="openArticle('${escapeHtml(art.id)}')">
+                  Leer artículo →
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderReader(articleId) {
+      const art = articles.find(a => a.id === articleId);
+      if (!art) {
+        renderHome();
+        return;
+      }
+
+      document.getElementById('home-view').classList.add('hidden');
+      document.getElementById('reader-view').classList.remove('hidden');
+
+      const count = Number(likesMap[art.id] || 0);
+      const liked = userLikedIds.includes(art.id);
+      const deleteBtn = isCreator
+        ? `<button type="button" class="btn btn-danger" onclick="deleteArticle('${escapeHtml(art.id)}')">Eliminar</button>`
+        : '';
+
+      document.getElementById('reader-container').innerHTML = `
+        <article class="reader-article">
+          <div class="article-meta">
+            <span>${escapeHtml(art.date)}</span>
+            <span>•</span>
+            <span>Miguel Duart</span>
+          </div>
+          <h1 class="reader-title font-serif-article">${escapeHtml(art.title)}</h1>
+          <div class="reader-body font-serif-article">
+            ${formatParagraphs(art.body)}
+          </div>
+          <div class="reader-toolbar">
+            <div class="actions-left">
+              <button type="button" class="btn ${liked ? 'btn-liked' : ''}" onclick="toggleLike('${escapeHtml(art.id)}')">
+                <span>${liked ? '♥' : '♡'}</span>
+                <span>Me gusta</span>
+                <strong>${count}</strong>
+              </button>
+              <button type="button" class="btn" onclick="openShareModal('${escapeHtml(art.id)}')">
+                Compartir
+              </button>
+              ${deleteBtn}
+            </div>
+            <button type="button" class="btn" onclick="goHome()">← Todos los artículos</button>
+          </div>
+        </article>
+      `;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderCurrentRoute() {
+      const hash = decodeURIComponent(window.location.hash || '');
+      if (hash.startsWith('#articulo/')) {
+        const id = hash.replace('#articulo/', '');
+        renderReader(id);
+      } else {
+        renderHome();
+      }
+    }
+
+    window.addEventListener('hashchange', renderCurrentRoute);
+    renderCurrentRoute();
+  </script>
+</body>
+</html>
